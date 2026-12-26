@@ -118,15 +118,15 @@ $(function() {
   });
   $('.card-dl').on('click', function(e) {
     var image = new Image();
-    image.src = CARD_URL;
     image.crossOrigin = 'anonymous';
+    image.src = CARD_URL;
     image.onload = function() {
       var canvas = document.createElement('canvas');
       var context = canvas.getContext('2d');
       canvas.width = image.width;
       canvas.height = image.height;
       context.drawImage(image, 0, 0);
-      var base64 = canvas.toDataURL('image/jpge');
+      var base64 = canvas.toDataURL('image/jpeg');
       var fileName = '名刺画像.jpg';
       var alink = document.createElement('a');
       alink.href = base64;
