@@ -205,6 +205,7 @@ $(window).load(function() {
   $('head').append(`<style>${styleHtml}</style>`);
   $('#service').append(buttonHtml);
   // サービス毎にClassを降る
+  const filledServices = []; // 入力済みの項目があるサービス
   $('.clr').each(function() {
     const labelText = $(this).find('label.col.span_3').text();
     const labelTextRep = labelText.replace(/\s|：(金額|プラン)/g, '');
@@ -222,12 +223,16 @@ $(window).load(function() {
       $(this).data('service', serviceName).attr('data-service', serviceName).addClass('service-list');
       if (/プラン/.test(labelText)) $(this).addClass('service-list-plan');
       // input/select/radioに記入あったら表示させておく
-      const inputVal = $(this).find('input').val() || '';
+      const inputVal = $(this).find('input').not('[type="radio"]').val() || ''; // radioは未選択でもvalueがあるので除く
       const selectVal = $(this).find('select').val() || '';
       const radioVal = $(this).find('input[type="radio"]:checked').val() || '';
       const isVal = inputVal + selectVal + radioVal;
-      if (isVal !== '') $(`[data-service=${serviceName}].service-list`).css('display', 'list-item');
+      if (isVal !== '') filledServices.push(serviceName);
     }
+  });
+  // 全ての行にClassを降り終えてから、サービス単位で「開いた状態」にする
+  filledServices.forEach((serviceName) => {
+    $(`[data-service=${serviceName}].service-list`).data('open', true).css('display', 'list-item');
   });
   if ($('#input-page').length) {
     // 合計を表示させる場所はreadonlyに
